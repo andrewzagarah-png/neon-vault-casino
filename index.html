@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neon Vault — Virtual Arcade Casino</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <span class="badge">🎲 Virtual Currency Only — No Real Money</span>
+      <h1>Neon Vault</h1>
+      <p>Claim daily coins, exchange them for tokens, and test your luck.</p>
+    </header>
+
+    <!-- Wallet & Daily Bonus -->
+    <section class="card wallet-card">
+      <div class="balances">
+        <div class="bal-box">
+          <span class="label">🪙 Vault Coins</span>
+          <strong id="coins">1000</strong>
+        </div>
+        <div class="bal-box token-box">
+          <span class="label">🎟️ Table Tokens</span>
+          <strong id="tokens">0</strong>
+        </div>
+      </div>
+
+      <button id="daily-btn" class="btn-daily">🎁 Claim Daily 500 Coins</button>
+      <p class="timer-text" id="daily-status">Ready to claim!</p>
+
+      <!-- Exchange -->
+      <div class="exchange">
+        <div class="exchange-row">
+          <input type="number" id="exchange-amount" min="10" step="10" value="100" />
+          <button id="to-tokens-btn" class="btn-sec">Coins → Tokens</button>
+          <button id="to-coins-btn" class="btn-sec">Tokens → Coins</button>
+        </div>
+        <small>Exchange rate: 1 Coin = 1 Token</small>
+      </div>
+    </section>
+
+    <!-- Game 1: Neon Slots -->
+    <section class="card game-card">
+      <div class="game-header">
+        <h2>🎰 Neon Slots</h2>
+        <span class="payout-info">3x Match = 5x Bet | 2x Match = 1.5x Bet</span>
+      </div>
+
+      <div class="reels" id="reels">
+        <div class="reel" id="reel-1">🍒</div>
+        <div class="reel" id="reel-2">💎</div>
+        <div class="reel" id="reel-3">7️⃣</div>
+      </div>
+
+      <div class="controls">
+        <label>Bet (Tokens):
+          <select id="slot-bet">
+            <option value="10">10</option>
+            <option value="25">25</option>
+            <option value="50" selected>50</option>
+            <option value="100">100</option>
+          </select>
+        </label>
+        <button id="spin-btn" class="btn-play">Spin Reels</button>
+      </div>
+      <div class="result-msg" id="slot-msg">Convert coins to tokens to start spinning!</div>
+    </section>
+
+    <!-- Game 2: Double or Nothing -->
+    <section class="card game-card">
+      <div class="game-header">
+        <h2>🪙 Double or Nothing</h2>
+        <span class="payout-info">Win = 2x Bet</span>
+      </div>
+
+      <div class="controls">
+        <label>Bet (Tokens):
+          <select id="flip-bet">
+            <option value="10">10</option>
+            <option value="50" selected>50</option>
+            <option value="100">100</option>
+            <option value="250">250</option>
+          </select>
+        </label>
+        <div class="flip-btns">
+          <button class="btn-play" data-side="Heads">🌕 Heads</button>
+          <button class="btn-play" data-side="Tails">🌑 Tails</button>
+        </div>
+      </div>
+      <div class="result-msg" id="flip-msg">Pick Heads or Tails to double your tokens.</div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
